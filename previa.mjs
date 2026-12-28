@@ -6,7 +6,7 @@ const r = await esbuild.build({ entryPoints: ['public/js/main.js'], bundle: true
   plugins: [{ name: 'fp', setup(b) { b.onResolve({ filter: /^\/forma-palavras\// }, a => ({ path: fp + a.path.replace('/forma-palavras', '') })); b.onResolve({ filter: /^https:/ }, a => ({ path: a.path, external: true })); } }] });
 const css = fs.readFileSync('public/style.css', 'utf8'), js = r.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const h = fs.readFileSync('public/index.html', 'utf8').replace(/<link rel="icon"[^>]*>\n/, '')
-  .replace('</title>', '</title>\n<meta name="claude:search" content="Prévia jogável do Hit, Stay, um blackjack de apostas para celular com limite sorteado de 5 a 12. Joga contra bots de três níveis ou de 2 a 4 pessoas passando o mesmo aparelho. Mesa de feltro azul, cartas grandes e fichas.">')
+  .replace('</title>', '</title>\n<meta name="claude:search" content="Prévia jogável do Manda, Pára, um jogo de cartas e apostas para celular: soma perto do limite sorteado de 5 a 12, com cartas de menos um a sete. Joga contra bots de três níveis ou de 2 a 4 pessoas passando o mesmo aparelho. Mesa escura, cartas marfim, carmim e latão.">')
   .replace('<link rel="stylesheet" href="style.css">', () => `<style>${css}</style>`)
   .replace('<script type="module" src="js/main.js"></script>', () => `<script>globalThis.__PREVIA=true;</script>\n<script>${js}</script>`);
 fs.writeFileSync(saida, h); console.log((h.length / 1024).toFixed(0) + ' KB');

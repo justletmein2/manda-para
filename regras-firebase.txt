@@ -1,9 +1,9 @@
-  "hitstay": {
+  "mandapara": {
     "rooms": {
       "$code": {
         ".read": "auth != null && $code.matches(/^[A-Z]{4}$/)",
         "meta": {
-          ".write": "auth != null && $code.matches(/^[A-Z]{4}$/) && (!data.exists() || data.child('host').val() === auth.uid || root.child('hitstay/rooms/' + $code + '/players/' + data.child('host').val() + '/online').val() !== true)",
+          ".write": "auth != null && $code.matches(/^[A-Z]{4}$/) && (!data.exists() || data.child('host').val() === auth.uid || root.child('mandapara/rooms/' + $code + '/players/' + data.child('host').val() + '/online').val() !== true)",
           ".validate": "newData.hasChildren(['host', 'status'])",
           "semente": { ".validate": "newData.isNumber()" },
           "ordem": { ".validate": "newData.isString() && newData.val().length <= 200" }

@@ -1,27 +1,26 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffdcb8">
-<title>Hit, Stay</title>
-<meta name="description" content="Blackjack de apostas com limite sorteado: peça carta, pare na hora certa, blefe e fique com as fichas.">
+<meta name="theme-color" content="#0d0b0c">
+<title>Manda, Pára</title>
+<meta name="description" content="Cartas e apostas com limite sorteado: manda mais uma, pára na hora certa, blefa e fica com as fichas.">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Bodoni+Moda:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="sons">
   <button id="btnRegras" class="redondo" aria-label="Regras">?</button>
-  <button id="btnTema" class="redondo" aria-label="Tema escuro">🌙</button>
-  <button id="btnSom" class="redondo" aria-label="Som">🔊</button>
+  <button id="btnSom" class="redondo" aria-label="Som"></button>
 </div>
 
 <section id="telaInicio" class="tela ativa">
-  <h1 class="titulo" aria-label="Hit, Stay"><span class="t-hit" aria-hidden="true">Hit,</span><span class="t-stay" aria-hidden="true">Stay</span></h1>
-  <p class="sub">Chegue perto do limite. Só não estoure.</p>
+  <h1 class="titulo" aria-label="Manda, Pára"><span class="t-hit" aria-hidden="true">Manda</span><span class="t-linha" aria-hidden="true"></span><span class="t-stay" aria-hidden="true">Pára</span></h1>
+  <p class="sub">Chegue perto do limite sem passar.</p>
   <div class="cartao perfil">
     <button id="btnEditar" class="avatar-btn" aria-label="Personalizar meu boneco"></button>
     <div><b id="tagResumo">—</b><small id="nivelResumo">Nv 1</small></div>
@@ -29,7 +28,7 @@
   </div>
   <div class="cartao">
     <button id="btnBots" class="botao hit">Jogar contra bots</button>
-    <button id="btnJunto" class="botao stay">No mesmo celular</button>
+    <button id="btnJunto" class="botao amarelo">No mesmo celular</button>
     <p id="notaPrevia" class="aviso" hidden>Prévia: as salas online (cada um no seu celular) funcionam quando o jogo for publicado.</p>
     <div id="blocoOnline">
       <button id="btnSalaFixa" class="botao claro"></button>
@@ -43,11 +42,11 @@
 </section>
 
 <section id="telaSala" class="tela">
-  <div class="cartao" id="cartaoCodigo"><small>Código da sala</small><div id="codigoSala" class="codigo-grande">----</div><button id="btnCompartilhar" class="botao stay">Chamar a galera</button></div>
+  <div class="cartao" id="cartaoCodigo"><small>Código da sala</small><div id="codigoSala" class="codigo-grande">----</div><button id="btnCompartilhar" class="botao amarelo">Chamar a galera</button></div>
   <div class="cartao" id="cartaoJogadores"><b>Jogadores <span id="qtdJog"></span></b><ul id="listaJog" class="lista"></ul><small>Jogam até 4. Quem sobrar assiste.</small></div>
   <div class="cartao" id="cartaoMesa"><b>Quem joga?</b><div id="lugares" class="lugares"></div><small id="mesaDica"></small></div>
   <div class="cartao" id="cartaoBots"><b>Completar com bots</b><div class="opcoes" id="opBots"></div><div class="opcoes" id="opNivel"></div></div>
-  <div class="cartao"><b>Entrada de cada mão</b><div class="opcoes" id="opEntrada"></div><small id="entradaDica"></small></div>
+  <div class="cartao"><b>Ritmo da partida</b><div class="opcoes" id="opEntrada"></div><small id="entradaDica"></small></div>
   <div class="cartao" id="cartaoTempo"><b>Tempo por jogada</b><div class="opcoes" id="opTempo"></div></div>
   <button id="btnComecar" class="botao hit enorme">Começar!</button>
   <p id="esperando" class="sub">Esperando quem criou a sala começar…</p>
@@ -82,19 +81,22 @@
   <header><h2 id="regrasTit">Como jogar</h2><button id="btnRegrasOk" class="mini">Entendi</button></header>
   <div class="rolar">
     <ol>
-      <li><b>Entrada e limite.</b> Todos põem 1 ficha. O dado sorteia o limite da mão, de 5 a 12.</li>
-      <li><b>Duas cartas.</b> Uma aberta pra todos e uma que só você vê. O baralho tem cartas de 1 a 6, quatro de cada.</li>
-      <li><b>1ª aposta.</b> Passe, acompanhe, aumente ou vá de all-in. Quem desiste perde o que já pôs.</li>
-      <li><b>HIT ou STAY.</b> HIT pede uma carta aberta, quantas vezes quiser. STAY para. Passou do limite, estourou e perdeu a mão.</li>
-      <li><b>2ª aposta</b> e todos mostram. Leva o pote quem chegou <b>mais perto do limite sem passar</b>. Empate divide.</li>
+      <li><b>Entrada e limite.</b> Todos põem 1 ficha e o dado sorteia o limite, de 5 a 12.</li>
+      <li><b>Três cartas.</b> Você escolhe uma pra mostrar. As outras duas só você vê.</li>
+      <li><b>1ª aposta.</b> Passe, acompanhe, aumente ou desista. Quem desiste perde o que já pôs.</li>
+      <li><b>MANDA ou PÁRA.</b> Em roda, uma carta por vez, sempre aberta. Quem pára não pede mais. Passou do limite? <b>Continua no jogo:</b> um −1 pode trazer você de volta, ou dá pra blefar.</li>
+      <li><b>2ª aposta</b> e todos mostram. Leva o pote quem chegou <b>mais perto do limite sem passar</b>.</li>
     </ol>
+    <h3>O baralho: 35 cartas</h3>
+    <div id="baralho" class="baralho"></div>
     <h3>Um exemplo</h3>
     <div id="exemplo" class="exemplo"></div>
-    <h3>Casos especiais</h3>
+    <h3>Detalhes</h3>
     <ul>
-      <li>Suas 2 primeiras cartas já passam do limite? Só você sabe. Dá pra desistir ou blefar na 1ª aposta; se alguém pagar pra ver, você estoura quando ela acaba.</li>
-      <li>Todos os que sobraram estouraram? Eles dividem o pote.</li>
-      <li>No all-in você só ganha de cada um até o valor que você mesmo pôs. O que passar disso é disputado entre os outros ou volta pra quem pôs.</li>
+      <li>Mesma soma: ganha quem tem mais cartas. Igual nos dois: dividem o pote.</li>
+      <li>Todos passaram do limite: dividem o pote.</li>
+      <li>Ninguém aposta mais do que quem tem menos fichas na mão consegue cobrir.</li>
+      <li>A entrada sobe 1 ficha a cada 10 mãos.</li>
       <li>Ficou sem fichas, saiu. Ganha o último com fichas.</li>
     </ul>
   </div>

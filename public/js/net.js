@@ -1,8 +1,8 @@
 // Conexão: Firebase Realtime Database (de verdade) ou um "banco local" de teste
 // que simula várias pessoas usando abas do mesmo navegador (abra com ?local=1).
 // Estrutura no banco:
-//   hitstay/rooms/{CODIGO}/meta            estado da sala e da partida (semente do baralho, ordem dos jogadores, horário)
-//   hitstay/rooms/{CODIGO}/players/{uid}   cada jogador escreve só o seu
+//   mandapara/rooms/{CODIGO}/meta            estado da sala e da partida (semente do baralho, ordem dos jogadores, horário)
+//   mandapara/rooms/{CODIGO}/players/{uid}   cada jogador escreve só o seu
 //   cacapalavras/profiles/{uid}               perfil: o MESMO do Forma Palavras (gamertag, boneco, XP)
 //   cacapalavras/tags/{gamertag}              reserva do gamertag -> uid
 import { firebaseConfig } from './config.js';
@@ -38,7 +38,7 @@ async function backendFirebase() {
     return u.uid;
   };
   D.onValue(D.ref(db, '.info/serverTimeOffset'), s => { offset = s.val() || 0; });
-  const ref = p => D.ref(db, (p.startsWith('rooms/') ? 'hitstay/' : 'cacapalavras/') + p);
+  const ref = p => D.ref(db, (p.startsWith('rooms/') ? 'mandapara/' : 'cacapalavras/') + p);
   return {
     uid: lerAuth(),
     get: async p => (await D.get(ref(p))).val(),
