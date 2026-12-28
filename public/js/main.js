@@ -292,15 +292,10 @@ function desenhar(ev) {
   $('limiteN').textContent = f.limite || '?'; const pt = L.pote(f); $('poteN').textContent = pt; $('poteFichas').innerHTML = pilhas(pt);
   // eu (ou quem está com o celular)
   const p = S.foco, cs = f.cartas[p], ve = c => c.ab || p === S.visto, tot = L.soma(cs.filter(ve)), tudo = cs.every(ve), [t, c] = selo(f, p), passou = tudo && tot > f.limite && f.limite > 0;
-  let dica = '<div class="dica"></div>';
-  if (tudo && !f.elim[p] && !f.fora[p] && !f.est[p] && !f.parou[p] && ['aposta1', 'cartas'].includes(f.fase) && cs.length && p === S.visto) {
-    const liga = guardado.ler('hs_dica') !== '0', x = Math.round(L.chanceEstourar(L.visao(f, p)) * 100);
-    dica = `<div class="dica"><span>${!liga ? '' : passou ? 'Você já passou do limite. Só você sabe!' : `Chance de estourar no próximo HIT: <b>${x}%</b>`}</span><button id="btnDica">${liga ? 'Esconder dica' : 'Mostrar dica'}</button></div>`;
-  }
   $('eu').className = `eu ${classe(p)}`; $('eu').dataset.p = p; $('eu').style.setProperty('--c', CORES[p]);
   $('eu').innerHTML = `<div class="quem">${avatarSVG(lookDe(p), 34)}<span class="nome">${esc(nome(p))}</span><span class="selo ${c}">${esc(t)}</span><span class="fichas">${fichinha}${f.fichas[p]}</span></div>
     <div class="meio">${cartasDe(f, p, ev)}${cs.length ? `<div class="total ${passou ? 'passou' : ''}">${tot}${tudo ? '' : '+?'}<small>de ${f.limite}</small></div>` : ''}</div>
-    ${f.limite ? `<div class="medidor ${passou ? 'passou' : tudo && tot === f.limite ? 'cheio' : ''}" aria-hidden="true">${Array.from({ length: f.limite }, (_, i) => `<i class="${i < tot ? 'on' : ''}"></i>`).join('')}</div>` : ''}${dica}`;
+    ${f.limite ? `<div class="medidor ${passou ? 'passou' : tudo && tot === f.limite ? 'cheio' : ''}" aria-hidden="true">${Array.from({ length: f.limite }, (_, i) => `<i class="${i < tot ? 'on' : ''}"></i>`).join('')}</div>` : ''}`;
   desenharAcoes(f, ev);
 }
 const lista = ns => (ns.length < 2 ? ns.join('') : ns.slice(0, -1).join(', ') + ' e ' + ns.at(-1));
@@ -338,7 +333,6 @@ $('acoes').onclick = e => {
   if (k === 'tudo') { if (S.armado) return fazer('t'); S.armado = true; } else { S.armado = false; S.aumento += k === 'mais' ? 1 : -1; }
   desenhar(); $('acoes').querySelector(`[data-v="${k}"]:not(:disabled)`)?.focus({ preventScroll: true });
 };
-$('eu').onclick = e => { if (e.target.closest('#btnDica')) { guardado.por('hs_dica', guardado.ler('hs_dica') === '0' ? '1' : '0'); if (guardado.ler('hs_dica') === null) toast('Este navegador não deixa guardar a escolha'); A.som('toque'); desenhar(); } };
 
 // ---------- efeitos ----------
 function legenda(ev) {

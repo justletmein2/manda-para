@@ -9,3 +9,4 @@
 - Online: cada um grava só as próprias jogadas (`players/{uid}/jogadas/r{rodada}n{jogada}`); o anfitrião joga pelos bots e por quem caiu. A semente fica na sala: quem entende de programação conseguiria espiar as cartas (aceitável entre amigos).
 - Firebase: projeto do Forma Palavras, caminho `hitstay/rooms`, regras em `regras-firebase.txt` (só o bloco).
 - Sala fixa CALU. Testes: `node testar.mjs`. Prévia: `node previa.mjs <public do forma-palavras> <saida.html>`. Várias abas no mesmo navegador: `?local=1`.
+- Nada de mostrar a chance de estourar no próximo HIT: o Lucas viu na prévia e mandou tirar. `chanceEstourar` fica só pros bots.
