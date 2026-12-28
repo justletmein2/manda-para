@@ -1,0 +1,11 @@
+# Instruções para o Claude neste repositório
+- Fale em português simples com o Lucas (não é programador). Mostre prévia antes de pôr em `main` (publica no GitHub Pages).
+- Hit, Stay: blackjack de apostas com limite sorteado (5 a 12), pro hub. As regras são as que o Lucas escreveu (baralho 1 a 6, quatro de cada; 2 cartas; 30 fichas), diferentes das do programa de TV. Não troque sem ele pedir.
+- `public/js/logica.js` regras; `bots.js` os 3 bots; `desenho.js` cartas e fichas; `main.js` telas e animações; `net.js` salas (cópia adaptada do Meu Quintal); `audio.js` sons feitos na hora, sem música.
+- A partida inteira sai da semente + lista de jogadas (`p c a5 t d h s n`). `L.jogar` devolve os acontecimentos em `g.ev`, cada um com uma `foto` da mesa; `rodar()` no main.js anima um por um. Mudou regra? Todo celular precisa da mesma versão.
+- Bots recebem só `L.visao()` (sem carta fechada dos outros). Mantenha assim.
+- Decisões que as regras não diziam: (1) 2 primeiras cartas acima do limite ficam em segredo na 1ª aposta e estouram quando ela acaba; (2) todos estouraram = dividem o pote; (3) all-in com menos fichas só disputa a parte coberta; (4) opção "entrada vai subindo" (+1 a cada 5 mãos), padrão desligado.
+- Carta fechada: `S.visto` diz de quem são as cartas que podem aparecer. No mesmo celular, a tela `#passe` cobre tudo na troca de pessoa.
+- Online: cada um grava só as próprias jogadas (`players/{uid}/jogadas/r{rodada}n{jogada}`); o anfitrião joga pelos bots e por quem caiu. A semente fica na sala: quem entende de programação conseguiria espiar as cartas (aceitável entre amigos).
+- Firebase: projeto do Forma Palavras, caminho `hitstay/rooms`, regras em `regras-firebase.txt` (só o bloco).
+- Sala fixa CALU. Testes: `node testar.mjs`. Prévia: `node previa.mjs <public do forma-palavras> <saida.html>`. Várias abas no mesmo navegador: `?local=1`.

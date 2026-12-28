@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffdcb8">
+<title>Hit, Stay</title>
+<meta name="description" content="Blackjack de apostas com limite sorteado: peça carta, pare na hora certa, blefe e fique com as fichas.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sons">
+  <button id="btnRegras" class="redondo" aria-label="Regras">?</button>
+  <button id="btnTema" class="redondo" aria-label="Tema escuro">🌙</button>
+  <button id="btnSom" class="redondo" aria-label="Som">🔊</button>
+</div>
+
+<section id="telaInicio" class="tela ativa">
+  <h1 class="titulo" aria-label="Hit, Stay"><span class="t-hit" aria-hidden="true">Hit,</span><span class="t-stay" aria-hidden="true">Stay</span></h1>
+  <p class="sub">Chegue perto do limite. Só não estoure.</p>
+  <div class="cartao perfil">
+    <button id="btnEditar" class="avatar-btn" aria-label="Personalizar meu boneco"></button>
+    <div><b id="tagResumo">—</b><small id="nivelResumo">Nv 1</small></div>
+    <button id="btnEditar2" class="mini">Personalizar</button>
+  </div>
+  <div class="cartao">
+    <button id="btnBots" class="botao hit">Jogar contra bots</button>
+    <button id="btnJunto" class="botao stay">No mesmo celular</button>
+    <p id="notaPrevia" class="aviso" hidden>Prévia: as salas online (cada um no seu celular) funcionam quando o jogo for publicado.</p>
+    <div id="blocoOnline">
+      <button id="btnSalaFixa" class="botao claro"></button>
+      <button id="btnCriar" class="botao claro">Criar sala</button>
+      <div class="linha"><input id="codigo" maxlength="4" placeholder="CÓDIGO" aria-label="Código da sala" autocapitalize="characters" autocomplete="off"><button id="btnEntrar" class="botao claro">Entrar</button></div>
+    </div>
+  </div>
+  <p id="erroInicio" class="erro" role="alert"></p>
+  <button id="btnRegras2" class="link">Como jogar?</button>
+  <a id="linkHub" class="link" href="../">Outros jogos</a>
+</section>
+
+<section id="telaSala" class="tela">
+  <div class="cartao" id="cartaoCodigo"><small>Código da sala</small><div id="codigoSala" class="codigo-grande">----</div><button id="btnCompartilhar" class="botao stay">Chamar a galera</button></div>
+  <div class="cartao" id="cartaoJogadores"><b>Jogadores <span id="qtdJog"></span></b><ul id="listaJog" class="lista"></ul><small>Jogam até 4. Quem sobrar assiste.</small></div>
+  <div class="cartao" id="cartaoMesa"><b>Quem joga?</b><div id="lugares" class="lugares"></div><small id="mesaDica"></small></div>
+  <div class="cartao" id="cartaoBots"><b>Completar com bots</b><div class="opcoes" id="opBots"></div><div class="opcoes" id="opNivel"></div></div>
+  <div class="cartao"><b>Entrada de cada mão</b><div class="opcoes" id="opEntrada"></div><small id="entradaDica"></small></div>
+  <div class="cartao" id="cartaoTempo"><b>Tempo por jogada</b><div class="opcoes" id="opTempo"></div></div>
+  <button id="btnComecar" class="botao hit enorme">Começar!</button>
+  <p id="esperando" class="sub">Esperando quem criou a sala começar…</p>
+  <button id="btnSairSala" class="link">Voltar</button>
+</section>
+
+<section id="telaJogo" class="tela">
+  <div class="topo"><button id="btnSairJogo" class="sair" aria-label="Sair da partida">‹</button><span id="maoTxt"></span></div>
+  <div id="rivais" class="rivais"></div>
+  <div class="centro">
+    <div class="limite" id="limite"><small>LIMITE</small><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 93 27v46L50 97 7 73V27Z"/><path d="M50 14 84 70H16ZM50 3v11M93 27 84 70l9 3M7 27l9 43-9 3M50 97 16 70M50 97l34-27" class="d"/></svg><b id="limiteN">?</b></div>
+    <div class="pote" id="pote"><small>POTE</small><div id="poteFichas" class="pilhas"></div><b id="poteN">0</b></div>
+  </div>
+  <p id="vezTxt" class="vez" aria-live="polite"></p><div id="tempo" class="tempo" hidden><i></i></div>
+  <div id="eu" class="eu"></div>
+  <div id="acoes" class="acoes"></div>
+</section>
+
+<section id="telaFim" class="tela">
+  <div class="cartao fim"><div id="fimTxt"></div>
+    <button id="btnDeNovo" class="botao hit">Jogar de novo</button><button id="btnConfig" class="botao claro">Mudar a mesa</button>
+    <p id="esperandoNovo">Esperando o anfitrião começar outra…</p></div>
+  <button id="btnSairFim" class="link">Sair</button>
+</section>
+
+<div id="passe" class="passe" role="dialog" aria-modal="true" aria-labelledby="passeNome" hidden>
+  <div id="passeBoneco"></div><p>Passe o celular para</p><h2 id="passeNome"></h2><button id="btnPasse" class="botao hit enorme"></button><small>Os outros: sem espiar!</small>
+</div>
+<div id="bum" class="bum" aria-hidden="true" hidden><b>ESTOUROU!</b><span id="bumNome"></span></div>
+
+<dialog id="regras" class="folha" aria-labelledby="regrasTit">
+  <header><h2 id="regrasTit">Como jogar</h2><button id="btnRegrasOk" class="mini">Entendi</button></header>
+  <div class="rolar">
+    <ol>
+      <li><b>Entrada e limite.</b> Todos põem 1 ficha. O dado sorteia o limite da mão, de 5 a 12.</li>
+      <li><b>Duas cartas.</b> Uma aberta pra todos e uma que só você vê. O baralho tem cartas de 1 a 6, quatro de cada.</li>
+      <li><b>1ª aposta.</b> Passe, acompanhe, aumente ou vá de all-in. Quem desiste perde o que já pôs.</li>
+      <li><b>HIT ou STAY.</b> HIT pede uma carta aberta, quantas vezes quiser. STAY para. Passou do limite, estourou e perdeu a mão.</li>
+      <li><b>2ª aposta</b> e todos mostram. Leva o pote quem chegou <b>mais perto do limite sem passar</b>. Empate divide.</li>
+    </ol>
+    <h3>Um exemplo</h3>
+    <div id="exemplo" class="exemplo"></div>
+    <h3>Casos especiais</h3>
+    <ul>
+      <li>Suas 2 primeiras cartas já passam do limite? Só você sabe. Dá pra desistir ou blefar na 1ª aposta; se alguém pagar pra ver, você estoura quando ela acaba.</li>
+      <li>Todos os que sobraram estouraram? Eles dividem o pote.</li>
+      <li>No all-in você só ganha de cada um até o valor que você mesmo pôs. O que passar disso é disputado entre os outros ou volta pra quem pôs.</li>
+      <li>Ficou sem fichas, saiu. Ganha o último com fichas.</li>
+    </ul>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
